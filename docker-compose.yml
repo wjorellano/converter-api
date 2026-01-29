@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16
+    volumes:
+      - ./tmp/db:/var/lib/postgresql/data
+    environment:
+      POSTGRES_PASSWORD: wjorellano14
+      POSTGRES_USER: postgres
+
+  web:
+    build: .
+    command: bin/rails s -b 0.0.0.0
+    volumes:
+      - .:/rails
+    ports:
+      - "3000:3000"
+    environment:
+      - RAILS_ENV=development
+      - DATABASE_URL=postgres://postgres:wjorellano14@db:5432/converter_api_development
+    depends_on:
+      - db
